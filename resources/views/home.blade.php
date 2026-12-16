@@ -50,23 +50,30 @@
                 <div class='card-produto'>
                      
                     @auth
-                        <a href="{{url('/favoritar/' . $produto->id) }}">
-                    @else
-                        <a href='#' onclick='alert("Faça login para utilizar essa função"); return false;''>
-                    @endauth
-                    
-                        <img src='images/desejo.png' alt='Favoritar' class='btn-desejo'>
-                    </a>
-
-                    
-                    @auth
-                        <a href="{{url('/carrinho/' . $produto->id) }}">
+                        <form method="POST" action="{{ route('favorites.toggle', $produto) }}" style="display:inline;">
+                            @csrf
+                            <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;">
+                                <img src='images/desejo.png' alt='Favoritar' class='btn-desejo'>
+                            </button>
+                        </form>
                     @else
                         <a href='#' onclick='alert("Faça login para utilizar essa função"); return false;'>
+                            <img src='images/desejo.png' alt='Favoritar' class='btn-desejo'>
+                        </a>
                     @endauth
-                    
-                        <img src='{{asset($produto->image)}}' alt='produto' class='foto-produto'>
-                    </a>
+
+                    @auth
+                        <form method="POST" action="{{ route('cart.toggle', $produto) }}" style="display:inline;">
+                            @csrf
+                            <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;">
+                                <img src='{{ asset($produto->image) }}' alt='{{ $produto->name }}' class='foto-produto'>
+                            </button>
+                        </form>
+                    @else
+                        <a href='#' onclick='alert("Faça login para utilizar essa função"); return false;'>
+                            <img src='{{ asset($produto->image) }}' alt='{{ $produto->name }}' class='foto-produto'>
+                        </a>
+                    @endauth
                 </div>
                 @endforeach
 
@@ -87,13 +94,18 @@
             @foreach ($novidades as $produto)
                 <div class="item-novidade">
                     @auth
-                        <a href="{{url('/favoritar/' . $produto->id) }}" class="btn-favorito-novidade">
-                            <img src="images/desejo.png" alt="Favoritar">
-                        </a>
-                        <a href="{{url('/carrinho/' . $produto->id) }}">
-                            <img src="{{asset($produto->image)}}" alt="{{$produto->name}}" class="img-novidade">
-                        </a>
-                    
+                        <form method="POST" action="{{ route('favorites.toggle', $produto) }}" class="btn-favorito-novidade">
+                            @csrf
+                            <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;">
+                                <img src="images/desejo.png" alt="Favoritar">
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ route('cart.toggle', $produto) }}">
+                            @csrf
+                            <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;">
+                                <img src="{{ asset($produto->image) }}" alt="{{ $produto->name }}" class="img-novidade">
+                            </button>
+                        </form>
                     @else
                         <a href="#" onclick="alert('Faça login para utilizar essa função'); return false;" class="btn-favorito-novidade">
                             <img src="images/desejo.png" alt="Favoritar">
@@ -108,13 +120,18 @@
             @foreach ($novidades as $produto)
                 <div class="item-novidade">
                     @auth
-                        <a href="{{url('/favoritar/' . $produto->id) }}" class="btn-favorito-novidade">
-                            <img src="images/desejo.png" alt="Favoritar">
-                        </a>
-                        <a href="{{url('/carrinho/' . $produto->id) }}">
-                            <img src="{{asset($produto->image)}}" alt="{{$produto->name}}" class="img-novidade">
-                        </a>
-                    
+                        <form method="POST" action="{{ route('favorites.toggle', $produto) }}" class="btn-favorito-novidade">
+                            @csrf
+                            <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;">
+                                <img src="images/desejo.png" alt="Favoritar">
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ route('cart.toggle', $produto) }}">
+                            @csrf
+                            <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;">
+                                <img src="{{ asset($produto->image) }}" alt="{{ $produto->name }}" class="img-novidade">
+                            </button>
+                        </form>
                     @else
                         <a href="#" onclick="alert('Faça login para utilizar essa função'); return false;" class="btn-favorito-novidade">
                             <img src="images/desejo.png" alt="Favoritar">

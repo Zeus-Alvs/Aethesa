@@ -103,25 +103,28 @@
              
             @auth
             @foreach($favorito as $favoritos)
-
+            @if($favoritos->product)
             <div class="item-favorito">
 
-                <img src=" {{asset($favoritos->image)}}" alt="Produto">
+                <img src="{{ asset($favoritos->product->image) }}" alt="Produto">
                 <div class="item-favorito-info">
-                    <h3> {{ $favoritos->name }} </h3>
-                    <p> {{ $favoritos->price }} </p>
+                    <h3>{{ $favoritos->product->name }}</h3>
+                    <p>R$ {{ number_format((float) $favoritos->product->price, 2, ',', '.') }}</p>
 
                     <div class="item-favorito-acoes">
-                        <a href="{{url('/removerFavorito/' . $favoritos->product_id) }}" style="text-decoration: 0;">
-                            <button class="btn-favorito-acao btn-remover-favorito" title="Remover dos favoritos">🗑️</button>
-                        </a>
-                        <a href="{{url('/carrinho/' . $favoritos->product_id) }}" style="text-decoration: 0;">
-                            <button class="btn-favorito-acao btn-add-carrinho" title="Adicionar ao carrinho">🛒</button>
-                        </a>
+                        <form method="POST" action="{{ route('favorites.destroy', $favoritos->product_id) }}" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-favorito-acao btn-remover-favorito" title="Remover dos favoritos">🗑️</button>
+                        </form>
+                        <form method="POST" action="{{ route('cart.toggle', $favoritos->product_id) }}" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn-favorito-acao btn-add-carrinho" title="Adicionar ao carrinho">🛒</button>
+                        </form>
                     </div>
                 </div>
             </div>
-
+            @endif
             @endforeach
             @else 
             <div class="item-favorito">
@@ -134,9 +137,13 @@
             
 
         <div class="favoritos-footer">
-            <a href="{{url('/limparFavorito/')}}" style="text-decoration: 0;">
-            <button class="btn-limpar-favoritos">🗑️ Limpar Todos os Favoritos</button>
-            </a>
+            @auth
+            <form method="POST" action="{{ route('favorites.clear') }}">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn-limpar-favoritos">🗑️ Limpar Todos os Favoritos</button>
+            </form>
+            @endauth
         </div>
         </div>
     </div>
@@ -152,24 +159,27 @@
              
             @auth
             @foreach($carrinho as $carrinhos)
-            
+            @if($carrinhos->product)
             <div class="item-carrinho">
                 <div class="item-carrinho-checkbox">
                     <input type="checkbox" checked>
                 </div>
                 
-                <img src=" {{asset($carrinhos->image)}} " alt="Produto">
+                <img src="{{ asset($carrinhos->product->image) }}" alt="Produto">
                 <div class='item-carrinho-info'>
-                    <h3>{{$carrinhos->name}}   </h3>
-                    <p> {{$carrinhos->price}}   </p>
+                    <h3>{{ $carrinhos->product->name }}</h3>
+                    <p>R$ {{ number_format((float) $carrinhos->product->price, 2, ',', '.') }} (x{{ $carrinhos->quantity }})</p>
                 </div>
 
                 <div class="item-carrinho-acoes">
-                    <a href="{{url('/removerCarrinho/' . $carrinhos->product_id) }} " style="text-decoration: 0;">
-                        <button class="btn-remover-carrinho" title="Remover do carrinho">×</button>
-                    </a>
+                    <form method="POST" action="{{ route('cart.destroy', $carrinhos->product_id) }}" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-remover-carrinho" title="Remover do carrinho">×</button>
+                    </form>
                 </div>
             </div>
+            @endif
             @endforeach
             @else
             <div class="item-carrinho">
@@ -189,9 +199,13 @@
                 <span>R$ {{$total}}</span>
             </div>
             <div class="carrinho-footer-acoes">
-                <a href="{{url('/limparCarrinho/') }}" style="text-decoration: 0;">
-                    <button class="btn-limpar-carrinho">Limpar</button>
-                </a>
+                @auth
+                <form method="POST" action="{{ route('cart.clear') }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-limpar-carrinho">Limpar</button>
+                </form>
+                @endauth
                 <button class="btn-comprar" onclick="finalizarCompra()">💳 Finalizar Compra</button>
             </div>
         </div>
